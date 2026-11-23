@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Próxima sesión | Marchica</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <span class="marca">Marchica</span>
+      <span class="ubicacion">Formigal–Panticosa</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada" aria-labelledby="titulo-sesion">
+      <div class="contenedor portada-interior">
+        <div class="presentacion">
+          <h1 id="titulo-sesion" class="titulo-sesion">Próxima <span>sesión</span></h1>
+          <p>Música al pie de las pistas. Echa un vistazo al ambiente de Marchica y consulta el horario de la próxima sesión.</p>
+          <a class="enlace-horarios" href="#horarios">Ver horarios <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure class="video-sesion">
+          <div class="marco-video">
+            <!-- TODO 1. Sustituye el aviso por el reproductor de la sesión. -->
+            <!--<p class="marco-pendiente">Vídeo pendiente</p>-->
+            <video autoplay muted loop controls poster="media/portada.jpg">
+              <source src="media/marchica.mp4" type="video/mp4">
+              Tu navegador no soporta la etiqueta de vídeo HTML5.
+            </video>
+          </div>
+          <figcaption>El ambiente de una sesión en la montaña</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="horarios" id="horarios" aria-labelledby="titulo-horarios">
+      <div class="contenedor">
+        <h2 id="titulo-horarios">Horario de la sesión</h2>
+        <ul class="programa">
+          <li><time datetime="16:00">16:00</time> Apertura de la terraza</li>
+          <li><time datetime="17:00">17:00</time> Inicio de la sesión</li>
+          <li><time datetime="19:30">19:30</time> Cierre</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contenedor pie">
+    Prototipo de aula · Programación simulada
+  </footer>
+  <script src="reproduccion.js"></script>
+</body>
+</html>
