@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pruebas de etiqueta · La Tahona del Puente</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #faf8f3;
+            color: #322920;
+            font: 18px/1.5 Arial, sans-serif
+        }
+
+        main {
+            max-width: 58rem;
+            margin: auto;
+            padding: 1.5rem 1.25rem 3rem
+        }
+
+        h1,
+        h2 {
+            font: normal 2.3rem/1.14 Georgia, serif
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 .45rem
+        }
+
+        .fila {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 1.25rem
+        }
+
+        .pieza {
+            margin: 0;
+            min-width: 0
+        }
+
+        .pieza figcaption {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: .35rem 0
+        }
+
+        .papel {
+            background: #fff8df;
+            border: 1px solid #c4ad82;
+            padding: .75rem;
+            width: 14rem;
+            max-width: 100%;
+            font-size: 18px
+        }
+
+        .pieza p {
+            margin: 0
+        }
+
+        .canela {
+            color: #9e8e53
+        }
+
+        .cacao {
+            color: #543018
+        }
+
+        .maquina {
+            font-family: "Courier New", monospace
+        }
+
+        .lineal {
+            font-family: Arial, sans-serif
+        }
+
+        code {
+            font-size: .94em
+        }
+
+        a {
+            color: #783e14
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Una línea de alérgenos</h1>
+        <p>Estas son etiquetas de prueba para la misma receta. Lee ambas desde tu asiento con el navegador al 100 %.
+            Para comparar tipografías, fíjate en el corte de línea y en la forma de las letras.</p>
+        <h2>Prueba de tinta sobre papel crema</h2>
+        <div class="fila">
+            <figure class="pieza">
+                <figcaption>Trigo · <code>#9e8e53</code></figcaption>
+                <p class="papel canela">Contiene trigo, nuez y sésamo.</p>
+            </figure>
+            <figure class="pieza">
+                <figcaption>Cacao · <code>#543018</code></figcaption>
+                <p class="papel cacao">Contiene trigo, nuez y sésamo.</p>
+            </figure>
+        </div>
+        <h2>Prueba de tipografía a 18 px</h2>
+        <div class="fila">
+            <figure class="pieza">
+                <figcaption>Máquina · Courier New</figcaption>
+                <p class="papel cacao maquina">Contiene trigo, nuez y sésamo.</p>
+            </figure>
+            <figure class="pieza">
+                <figcaption>Lineal · Arial</figcaption>
+                <p class="papel cacao lineal">Contiene trigo, nuez y sésamo.</p>
+            </figure>
+        </div>
+        <p><a href="catalogo.html">Abrir el catálogo</a></p>
+    </main>
+</body>
+
+</html>

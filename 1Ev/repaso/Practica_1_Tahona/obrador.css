@@ -1,0 +1,9 @@
+/* Hoja alternativa de la lista de producción. El conmutador ya funciona. */
+.nota-cata {
+  /* Ajusta la presentación de la nota para liberar su espacio. */
+  display: none;
+}
+.pan-z {
+  /* Añade una marca de corte al pie de cada producto. */
+  border-bottom: 2px dashed #735037;
+}

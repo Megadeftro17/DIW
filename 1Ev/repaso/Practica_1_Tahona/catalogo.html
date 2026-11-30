@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Tahona del Puente · Carta de hoy</title>
+  <link rel="stylesheet" href="catalogo.css">
+  <link rel="stylesheet" href="tienda.css" title="Tienda" data-tema="Tienda">
+  <link rel="alternate stylesheet" href="obrador.css" title="Obrador" data-tema="Obrador">
+  <script src="cambiar-vista.js" defer></script>
+</head>
+
+<body>
+  <main class="carta">
+    <header class="cabecera-carta">
+      <p class="marca">La Tahona del Puente</p>
+      <h1>La hornada de hoy</h1>
+      <p>Precios por unidad de venta · Obrador de barrio</p>
+    </header>
+    <nav class="modos" aria-label="Vista del catálogo">
+      <button type="button" data-elegir="Tienda" aria-pressed="true">Tienda</button>
+      <button type="button" data-elegir="Obrador" aria-pressed="false">Obrador</button>
+      <span id="estado" role="status">Tema activo: Tienda</span>
+    </nav>
+    <div class="productos">
+      <article class="pan-z">
+        <p class="serie">01 / Masa madre</p>
+        <h2>Hogaza de nuez</h2>
+        <p class="nota-cata">Miga tierna y nuez tostada.</p>
+        <p class="peso">Peso de la pieza · 650 g</p>
+        <p class="importe">4,80 € / pieza</p>
+        <p class="alergenos">Contiene trigo y nuez.</p>
+        <p>Lote <span class="lote-tahona" id="degustacion" style="border: 2px dashed;">N–31</span></p>
+      </article>
+      <article class="pan-z">
+        <p class="serie">02 / Desayuno</p>
+        <h2>Trenza de sésamo</h2>
+        <p class="nota-cata">Corteza fina con semillas tostadas.</p>
+        <p class="peso">Una bolsa de dos trenzas · 240 g</p>
+        <p class="importe" id="importe-trenza">3,60 € / bolsa</p>
+        <p class="alergenos">Contiene trigo y sésamo.</p>
+        <p>Lote <span class="lote-tahona" id="venta">S–26</span></p>
+      </article>
+    </div>
+    </div>
+  </main>
+</body>
+
+</html>

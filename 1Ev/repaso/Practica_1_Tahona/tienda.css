@@ -1,0 +1,7 @@
+/* En Tienda, estas dos decisiones se aplican a las líneas de alérgenos. */
+.carta {
+  /*--tinta-alergenos: #9e8e53;*/
+  /*--letra-alergenos: "Courier New", monospace;*/
+  --tinta-alergenos: #543018;
+  --letra-alergenos: Arial sans-serif;
+}
