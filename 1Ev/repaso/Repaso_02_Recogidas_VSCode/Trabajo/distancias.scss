@@ -1,0 +1,14 @@
+$separacion-piezas: 24px;
+$separacion-pie: 6px;
+
+.banda-piezas {
+  column-gap: $separacion-piezas;
+}
+
+.lista-pasos {
+  row-gap: $separacion-piezas;
+}
+
+.pie-estacion {
+  column-gap: $separacion-pie;
+}

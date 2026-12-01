@@ -1,0 +1,4 @@
+Fuente distancias.scss - salida distancias.css
+Fecha: 2026-12-01 13:14:52
+1.108.2
+CORRECTO: CSS generado.

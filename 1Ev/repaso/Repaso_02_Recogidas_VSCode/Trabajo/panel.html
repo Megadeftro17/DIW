@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mostrador del obrador · Recogidas</title>
+    <link rel="stylesheet" href="mostrador.css">
+    <link rel="stylesheet" href="cambios.css">
+    <link rel="stylesheet" href="rotulos.css">
+    <link rel="stylesheet" href="distancias.css">
+</head>
+
+<body>
+    <header class="mastil">
+        <div>
+            <p>OBRADOR DE BARRIO</p>
+            <h1>Recogidas del mediodía</h1>
+        </div>
+        <p>Turno de mostrador<br><strong>Martes · 1 de diciembre</strong></p>
+    </header>
+    <main class="tablero">
+        <section aria-labelledby="pendientes">
+            <h2 id="pendientes">Pedidos pendientes</h2>
+            <div class="pedido turno-urgente">
+                <div><span class="ref">Pedido 184</span>
+                    <p>Trenza de espelta</p>
+                </div>
+                <div class="cita"><span class="prioridad">Urgente</span><time class="hora-turno"
+                        datetime="13:10">13:10</time></div>
+            </div>
+            <div class="pedido">
+                <div><span class="ref">Pedido 185</span>
+                    <p>Cuatro bollos de anís</p>
+                </div>
+                <div class="cita"><span class="prioridad">Ordinario</span><time class="hora-turno"
+                        datetime="13:20">13:20</time></div>
+            </div>
+        </section>
+        <section aria-labelledby="casillas">
+            <h2 id="casillas">Casillas de recogida</h2>
+            <dl class="armario">
+                <div>
+                    <dt>Pedido 184</dt>
+                    <dd class="codigo-casilla">br7</dd>
+                </div>
+                <div>
+                    <dt>Pedido 185</dt>
+                    <dd class="codigo-casilla">dn4</dd>
+                </div>
+            </dl>
+        </section>
+        <section class="estacion" aria-labelledby="empaquetado">
+            <h2 id="empaquetado">Estación de empaquetado</h2>
+            <div class="banda-piezas"><span>Bolsa kraft</span><span>Etiqueta de lote</span><span>Cordón</span></div>
+            <ul class="lista-pasos">
+                <li>Compara el número de pedido con el del tique.</li>
+                <li>Marca la casilla al cerrar la bolsa.</li>
+            </ul>
+            <p class="pie-estacion"><span>Puesto B</span><span>Turno de mediodía</span></p>
+        </section>
+    </main>
+</body>
+
+</html>

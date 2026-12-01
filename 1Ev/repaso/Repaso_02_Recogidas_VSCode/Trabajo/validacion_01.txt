@@ -1,0 +1,24 @@
+Archivo: rotulos.css
+Perfil: CSS3
+Fecha: 2026-12-01 12:56:04
+{output=text, profile=css3, vextwarning=true, warning=2, medium=all, lang=en}
+W3C CSS Validator results for file:/C:/Users/Alumno/Desktop/2DAW/DIW/1Ev/repaso/Repaso_02_Recogidas_VSCode/Trabajo/rotulos.css
+
+
+Sorry! We found the following errors (2)
+
+
+URI : file:/C:/Users/Alumno/Desktop/2DAW/DIW/1Ev/repaso/Repaso_02_Recogidas_VSCode/Trabajo/rotulos.css
+
+Line : 3 .codigo-casilla
+       (Value Error : text-transform (nulltext.html#propdef-text-transform))
+       “capitals” is not a “text-transform” value : 
+Line : 4 .codigo-casilla
+       (Value Error : letter-spacing (nulltext.html#propdef-letter-spacing))
+       only “0” can be a “unit”. You must put a unit after your number : 
+
+
+
+Valid CSS information
+
+Resultado: Se han detectado errores de validación.

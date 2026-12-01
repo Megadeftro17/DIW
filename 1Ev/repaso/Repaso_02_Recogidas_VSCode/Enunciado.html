@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repaso 02 · Recogida de pedidos</title>
+  <style>
+    /* Subconjuntos latinos de Google Fonts. Licencias en la carpeta Fuentes. */
+    @font-face {
+      font-family: Archivo;
+      src: url("Fuentes/Archivo-Latin.woff2") format("woff2");
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("Fuentes/Instrument-Serif-Regular-Latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("Fuentes/Instrument-Serif-Italic-Latin.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --texto: #222220;
+      --linea: #262624;
+      --acento: #984111;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { color: var(--texto); background: #fff; font: 400 17px/1.45 Archivo, Arial, sans-serif; }
+    body { max-width: 53rem; margin: 1.8rem auto; padding: 0 clamp(1rem, 3.4vw, 2.2rem); }
+    header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: #494943; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; }
+    header { border-bottom: 3px solid var(--linea); padding-bottom: .65rem; font-size: .82rem; }
+    header img { flex: 0 0 auto; width: clamp(5rem, 13vw, 7rem); height: auto; }
+    p, h1, h2, ul, ol { margin: 0; }
+    h1 { margin: 1rem 0 .35rem; font-size: clamp(1.8rem, 4.5vw, 2.7rem); font-weight: 900; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
+    .subtitulo { margin: 0 0 .55rem; font: italic 400 1.55rem/1.08 var(--serif); }
+    .encargo { max-width: 76ch; }
+    a[href] { color: #205644; text-underline-offset: .15em; }
+    a[href]:focus-visible { outline: 2px solid currentColor; outline-offset: .15em; }
+    code { font: inherit; white-space: nowrap; }
+    .inicio { background: #f3f1ec; margin: 1rem 0 1.3rem; padding: .8rem 1rem; }
+    .inicio h2, .cierre h2 { font-size: 1.04rem; font-weight: 700; line-height: 1.25; }
+    .inicio ol { display: flex; gap: .75rem 1.7rem; margin-top: .5rem; padding: 0 0 0 1.45rem; }
+    .inicio li { flex: 1; padding-left: .1rem; }
+    .inicio li > strong { display: block; font-weight: 700; }
+    li::marker { color: var(--acento); font-weight: 500; }
+    section.ejercicio { margin: 1.15rem 0; break-inside: avoid; }
+    .ejercicio > h2 { display: flex; align-items: baseline; gap: .6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--linea); font-size: 1.24rem; font-weight: 700; line-height: 1.25; }
+    .ejercicio h2 span { color: var(--acento); font: 400 1.15em/1 var(--serif); }
+    .acciones { list-style-type: lower-alpha; margin-top: .55rem; padding-left: 1.65rem; }
+    .acciones li { padding-left: .12rem; }
+    .acciones li + li { margin-top: .35rem; }
+    .cierre { margin-top: 1.25rem; padding: .65rem 0; border-top: 2px solid var(--linea); }
+    .cierre h2 { margin-bottom: .2rem; }
+    footer { border-top: 1px solid #d5d8d1; margin-top: .55rem; padding-top: .4rem; font-size: .82rem; }
+    @media screen and (max-width: 760px) {
+      body { margin: 1rem auto; }
+      .inicio ol { display: block; }
+      .inicio li + li { margin-top: .28rem; }
+    }
+    @page { size: A4; margin: 11mm 14mm; }
+    @media print {
+      html { font-size: 11pt; line-height: 1.28; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      body { max-width: none; margin: 0; padding: 0; }
+      header { padding-bottom: 4pt; font-size: 8pt; } header img { width: 25mm; }
+      h1 { font-size: 22pt; margin: 7pt 0 3pt; }
+      .subtitulo { font-size: 16pt; margin-bottom: 4pt; }
+      .encargo { max-width: none; }
+      .inicio { margin: 6pt 0; padding: 5pt 7pt; }
+      .inicio ol { gap: 12pt; margin-top: 3pt; padding-left: 18pt; }
+      .inicio h2, .cierre h2 { font-size: 12pt; }
+      section.ejercicio { margin: 7pt 0; }
+      .ejercicio > h2 { font-size: 13pt; padding-bottom: 2pt; }
+      .acciones { margin-top: 4pt; padding-left: 20pt; } .acciones li + li { margin-top: 2pt; }
+      .cierre { margin-top: 5pt; padding: 4pt 0 0; }
+      .inicio, .cierre, footer { break-inside: avoid; }
+      footer { margin-top: 5pt; padding-top: 3pt; font-size: 8pt; }
+      a { color: inherit; text-decoration: none; }
+    }
+    .hoja + .hoja { margin-top: 2rem; }
+    .continuacion, .pie-pantalla { display: none; }
+    .inicio ol { display: block; margin-top: .5rem; }
+    .inicio li + li { margin-top: .27rem; }
+    .inicio li > strong { display: inline; }
+    .inicio p { margin-top: .4rem; }
+    .ejercicio > h2 { display: block; }
+    .ejercicio > h2 .numero { display: inline-block; margin-right: .42em; }
+    .objetivo { margin: .52rem 0 .65rem; }
+    .paso { margin: .72rem 0 0; break-inside: avoid; }
+    .paso h3 { margin: 0 0 .23rem; font-size: 1.03rem; line-height: 1.25; }
+    .paso h3 .clave { margin-right: .38em; color: var(--acento); font-weight: 700; }
+    .paso p + p { margin-top: .25rem; }
+    .captura { margin: .55rem 0 .65rem; width: min(100%, 34rem); }
+    .captura img { display: block; width: 100%; height: auto; border: 1px solid #d5d8d1; }
+    .captura figcaption { margin-top: .16rem; font-size: .86rem; color: #494943; }
+    .captura-estacion { width: min(100%, 36rem); }
+    .lecturas { border-collapse: collapse; width: 100%; margin-top: .38rem; font-size: .91rem; }
+    .lecturas th, .lecturas td { text-align: left; vertical-align: top; padding: .24rem .34rem; border-bottom: 1px solid #d5d8d1; }
+    .lecturas thead { background: #f3f1ec; }
+    .lecturas td:last-child { white-space: nowrap; }
+    .ayuda { margin-top: .7rem; background: #f3f1ec; padding: .43rem .62rem; font-size: .91rem; break-inside: avoid; }
+    .ayuda p + p { margin-top: .25rem; }
+    .cierre { margin-top: .75rem; }
+    .pie-pantalla { display: flex; }
+    code { white-space: normal; overflow-wrap: anywhere; }
+    @page {
+      size: A4;
+      margin: 14mm 16mm 17mm;
+      @bottom-left {
+        content: "SANTIAGO SARSA · CPIFP LOS ENLACES";
+        font: 500 8pt Archivo, Arial, sans-serif;
+        letter-spacing: .07em;
+        color: #494943;
+      }
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 500 8pt Archivo, Arial, sans-serif;
+        color: #494943;
+      }
+    }
+    @media print {
+      html { font-size: 11pt; line-height: 1.35; }
+      body { max-width: none; margin: 0; padding: 0; }
+      .hoja + .hoja { break-before: page; margin-top: 0; }
+      .continuacion { display: flex; }
+      .pie-pantalla, .enlace-pantalla { display: none; }
+      h1 { margin-top: 9pt; font-size: 22pt; }
+      section.ejercicio { margin: 8pt 0 0; break-inside: auto; }
+      .ejercicio > h2 { font-size: 14pt; padding-bottom: 3pt; }
+      .inicio { margin: 8pt 0 5pt; padding: 5pt 8pt; }
+      .inicio ol { padding-left: 16pt; }
+      .objetivo { margin: 4pt 0 5pt; }
+      .paso { margin-top: 5pt; }
+      .paso h3 { font-size: 10.7pt; margin-bottom: 1.7pt; }
+      .paso p + p, .ayuda p + p { margin-top: 2pt; }
+      .captura { width: 123mm; margin: 4pt 0 5pt; }
+      .captura-estacion { width: 114mm; }
+      .captura figcaption { font-size: 9pt; margin-top: 1pt; }
+      .lecturas { margin-top: 3pt; font-size: 9.7pt; line-height: 1.22; }
+      .lecturas th, .lecturas td { padding: 2pt 4pt; }
+      .ayuda { margin-top: 6pt; padding: 4pt 6pt; font-size: 9.5pt; line-height: 1.24; }
+      .cierre { margin-top: 5pt; padding-top: 4pt; }
+      .cierre h2 { font-size: 11pt; }
+    }
+    @media screen and (max-width: 520px) {
+      .lecturas { font-size: .86rem; }
+      .lecturas td:last-child { white-space: normal; }
+    }
+    .medicion-inicial { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); align-items: start; gap: .75rem; }
+    .medicion-inicial .captura { width: 100%; margin: 0; }
+    @media print {
+      .captura-casillas { width: 100mm; } code { white-space: nowrap; overflow-wrap: normal; }
+      .medicion-inicial { gap: 7pt; }
+    }
+    @media screen and (max-width: 640px) {
+      .medicion-inicial { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <article class="hoja">
+    <header>
+      <p>Actividad de repaso · 02<br>2.º DAW · Diseño de Interfaces Web · UD2</p>
+      <img src="centro.jpg" alt="CPIFP Los Enlaces">
+    </header>
+    <h1>Recogida de pedidos en el obrador</h1>
+    <p class="subtitulo">Turno de mediodía</p>
+    <p class="encargo">El obrador usa el panel para organizar el turno. Vas a mejorar cómo se reconoce la hora urgente, cómo se leen los códigos de casilla y cómo se distinguen las etiquetas de empaquetado.</p>
+    <section class="inicio">
+      <h2>Prepara tu puesto</h2>
+      <ol>
+        <li><strong>Explorador.</strong> Haz clic derecho en el ZIP y elige «Extraer todo». Abre la carpeta extraída. Dentro deben estar <code>Trabajo</code> y <code>Herramientas</code>.</li>
+        <li><strong>Navegador.</strong> Entra en <code>Trabajo</code> y haz doble clic en <code>panel.html</code>. Verás «Recogidas del mediodía». <span class="enlace-pantalla"><a href="Trabajo/panel.html" target="_blank" rel="noopener">Abre el panel en otra pestaña</a>.</span></li>
+        <li><strong>Visual Studio Code.</strong> Ve a «Archivo → Abrir carpeta», selecciona <code>Trabajo</code> y abre <code>notas.txt</code> desde el Explorador de VS Code. Al abrir la carpeta también se cargan las dos tareas del repaso.</li>
+      </ol>
+    </section>
+    <p>Para preparar el equipo y ensayar las tareas, consulta <code>Guia_VS_Code_sin_conexion_Repaso_02.pdf</code>, incluida en el ZIP. <span class="enlace-pantalla"><a href="Guia_VS_Code_sin_conexion_Repaso_02.pdf" target="_blank" rel="noopener">Abre la guía de VS Code</a>.</span></p><p>La actividad es individual y se corrige sin nota. Puedes elegir el orden de los ejercicios. Dentro de cada ejercicio, sigue los pasos en el orden indicado.</p>
+    <section class="ejercicio" aria-labelledby="ejercicio-01">
+      <h2 id="ejercicio-01"><span class="numero">Ejercicio 01</span> Destaca la hora del pedido urgente</h2>
+      <p class="objetivo">En el panel, las horas de los dos pedidos tienen el mismo grosor. El obrador necesita distinguir de un vistazo la hora del pedido urgente. Cambia el CSS para que solo destaque esa hora, aunque en otro turno sea urgente un pedido distinto.</p>
+
+      <section class="paso" aria-labelledby="paso-01a">
+        <h3 id="paso-01a"><span class="clave">01a</span> Averigua por qué las horas tienen el mismo grosor</h3>
+        <div class="medicion-inicial"><p>Vuelve a <code>panel.html</code>. En «Pedidos pendientes», haz clic derecho sobre el número <strong>13:10</strong> del pedido 184 y elige «Inspeccionar». En la pestaña «Estilos / Styles» del inspector, busca la línea activa de <code>font-weight</code>, la propiedad que fija el grosor.</p>
+      <figure class="captura">
+        <img src="Imagenes/Pedidos_pendientes.png" alt="Pedidos pendientes. Las horas 13:10 y 13:20 están en el extremo derecho de las filas 184 y 185.">
+        <figcaption>En «Pedidos pendientes», busca las horas en el lado derecho de cada fila.</figcaption>
+      </figure>
+</div>
+        <p>El selector encabeza el bloque que contiene esa línea. El archivo aparece junto al número de línea, a la derecha. Repite la búsqueda sobre las 13:20 del pedido 185. En <code>notas.txt</code>, en 01a, apunta el archivo, el selector y la declaración (propiedad y valor) que coinciden en las dos horas.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-01b">
+        <h3 id="paso-01b"><span class="clave">01b</span> Aplica la negrita solo a la hora urgente</h3>
+        <p>En «Elementos / Elements» de Chrome, mira qué diferencia la fila urgente de la ordinaria y dónde está la hora dentro de cada fila. Usa esa diferencia para escribir en <code>cambios.css</code> desde VS Code una regla que ponga en negrita solo la hora de cualquier pedido urgente. Haz que tu regla prevalezca sobre la de 01a sin usar <code>!important</code>. Guarda el archivo.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-01c">
+        <h3 id="paso-01c"><span class="clave">01c</span> Comprueba las dos horas después del cambio</h3>
+        <p>Recarga el panel. Inspecciona ambas horas y busca <code>font-weight</code> en «Calculado / Computed», donde se ve el valor que aplica el navegador. En 01c, apunta los dos valores y explica cómo tu regla seguirá funcionando si el pedido urgente cambia.</p>
+      </section>
+    </section>
+  </article>
+  <article class="hoja">
+    <header class="continuacion">
+      <p>Actividad de repaso · 02<br>2.º DAW · Diseño de Interfaces Web · UD2</p>
+      <img src="centro.jpg" alt="CPIFP Los Enlaces">
+    </header>
+    <section class="ejercicio" aria-labelledby="ejercicio-02">
+      <h2 id="ejercicio-02"><span class="numero">Ejercicio 02</span> Haz que los códigos se puedan dictar</h2>
+      <p class="objetivo">En «Casillas de recogida», los códigos tienen letras minúsculas y poca separación. Para que el personal pueda dictarlos con claridad, pon las letras en mayúsculas y deja entre los caracteres una separación de 0,12 veces el tamaño de letra. Conserva el color. Valida el CSS con la tarea local del W3C y comprueba el resultado en Chrome.</p>
+      <figure class="captura captura-casillas">
+        <img src="Imagenes/Casillas_de_recogida.png" alt="Casillas de recogida. Debajo del pedido 184 aparece br7 y debajo del 185 aparece dn4.">
+        <figcaption>Inspecciona el código que figura debajo del pedido elegido.</figcaption>
+      </figure>
+      <section class="paso" aria-labelledby="paso-02a">
+        <h3 id="paso-02a"><span class="clave">02a</span> Observa el código antes de tocar el CSS</h3>
+        <p>En el panel, busca «Casillas de recogida» y elige <code>br7</code> o <code>dn4</code>. Haz clic derecho sobre el código y elige «Inspeccionar». En «Calculado / Computed», busca <code>letter-spacing</code> y <code>color</code>.</p>
+        <p>En el paso 02a de <code>notas.txt</code>, apunta el número de pedido y el código, si ves mayúsculas o minúsculas y los dos valores tal como aparecen. Te servirán para comparar el mismo código al final.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-02b">
+        <h3 id="paso-02b"><span class="clave">02b</span> Localiza qué errores tiene la hoja de rótulos</h3>
+        <p>En VS Code, antes de editar <code>rotulos.css</code>, ve a «Terminal → Ejecutar tarea» y elige «Validar CSS (W3C)». La tarea revisa esa hoja y muestra en el terminal el nombre del informe que ha guardado. En una extracción nueva se llama <code>validacion_01.txt</code>. Ábrelo en el Explorador de VS Code.</p>
+        <p>En 02b, anota el nombre del informe inicial. Busca el número de línea y la propiedad de cada error y explica qué problema señala el mensaje. «Value Error» indica que el problema está en el valor de una propiedad. Basa el diagnóstico en el informe del W3C, aunque el panel «Problemas» de VS Code esté vacío.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-02c">
+        <h3 id="paso-02c"><span class="clave">02c</span> Corrige los rótulos y vuelve a validar</h3>
+        <p>Abre <code>rotulos.css</code> en VS Code. Corrige las declaraciones para mostrar las letras en mayúsculas y aplicar la separación de 0,12 veces el tamaño de letra. Conserva la declaración de color. Guarda y vuelve a elegir «Validar CSS (W3C)» en «Terminal → Ejecutar tarea». Abre el nuevo informe que indica el terminal y repite hasta que el W3C indique cero errores.</p>
+        <p>Cada ejecución guarda un informe con un número nuevo. Conserva en <code>Trabajo</code> el primero y el último. En 02c, anota el nombre del último informe y su resultado.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-02d">
+        <h3 id="paso-02d"><span class="clave">02d</span> Comprueba qué cambió en el mismo código</h3>
+        <p>Con el CSS guardado, recarga <code>panel.html</code> en Chrome y vuelve al código de 02a. Inspecciónalo y apunta en 02d cómo se ven las letras y los valores de <code>letter-spacing</code> y <code>color</code> en «Calculado». Compáralos con los valores iniciales y explica qué cambió en la separación y si se mantiene el color.</p>
+      </section>
+      <aside class="ayuda">
+        <p><strong>Si falta Java.</strong> Anota el aviso en 02b y sigue comprobando el panel. Si Java está recién instalado, cierra y vuelve a abrir VS Code. En un puesto con Java podrás validar el CSS original en una copia limpia y tu CSS corregido en la copia de trabajo.</p>
+      </aside>
+    </section>
+  </article>
+  <article class="hoja">
+    <header class="continuacion">
+      <p>Actividad de repaso · 02<br>2.º DAW · Diseño de Interfaces Web · UD2</p>
+      <img src="centro.jpg" alt="CPIFP Los Enlaces">
+    </header>
+    <section class="ejercicio" aria-labelledby="ejercicio-03">
+      <h2 id="ejercicio-03"><span class="numero">Ejercicio 03</span> Separa las etiquetas de empaquetado</h2>
+      <p class="objetivo">Desde el puesto cuesta distinguir dónde acaba una etiqueta y empieza la siguiente. Aumenta el hueco entre las etiquetas cambiando una variable de Sass. Compila la hoja en VS Code y mide tres huecos antes y después para comprobar qué más cambia con ese ajuste.</p>
+
+      <section class="paso" aria-labelledby="paso-03a">
+        <h3 id="paso-03a"><span class="clave">03a</span> Mide tres huecos de partida</h3>
+        <div class="medicion-inicial"><p>Busca «Estación de empaquetado» en el panel. Si las etiquetas o el pie se reparten en dos filas, ensancha la ventana. Haz clic derecho en el panel sobre la pieza indicada en la tabla y elige «Inspeccionar». En el árbol HTML, sube hasta la línea que agrupa las piezas. El inspector resalta ese grupo en la página.</p>
+      <figure class="captura captura-estacion">
+        <img src="Imagenes/Estacion_de_empaquetado.png" alt="Estación de empaquetado, con una fila de etiquetas, una lista de dos pasos y el pie Puesto B y Turno de mediodía.">
+        <figcaption>Etiquetas, pasos y pie de la estación.</figcaption>
+      </figure>
+</div>
+        <table class="lecturas">
+          <thead><tr><th scope="col">Hueco que se mide</th><th scope="col">Qué seleccionar en «Elementos»</th><th scope="col">Qué leer en «Calculado»</th></tr></thead>
+          <tbody>
+            <tr><td>«Bolsa kraft» y «Etiqueta de lote»</td><td>El contenedor de las etiquetas, un nivel por encima de «Bolsa kraft».</td><td><code>column-gap</code></td></tr>
+            <tr><td>Los dos pasos de empaquetado</td><td>El primer paso y, en el árbol, la lista <code>&lt;ul&gt;</code> que reúne los dos.</td><td><code>row-gap</code></td></tr>
+            <tr><td>«Puesto B» y «Turno de mediodía»</td><td>El contenedor del pie, un nivel por encima de «Puesto B».</td><td><code>column-gap</code></td></tr>
+          </tbody>
+        </table>
+        <p>Anota los tres valores en 03a de <code>notas.txt</code>. Mantén el mismo ancho de ventana para la comparación final.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-03b">
+        <h3 id="paso-03b"><span class="clave">03b</span> Predice qué cambiará en el panel</h3>
+        <p>En VS Code, abre <code>distancias.scss</code>. Busca la regla del grupo de las etiquetas y sigue el nombre de la variable que da valor a su hueco. Si dudas qué regla corresponde a ese grupo, selecciónalo otra vez en el inspector y mira su selector en «Estilos». En 03b, escribe qué variable cambiarás, qué dos huecos esperas que cambien juntos y cuál esperas que siga igual.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-03c">
+        <h3 id="paso-03c"><span class="clave">03c</span> Cambia la medida y compila el CSS</h3>
+        <p>En VS Code, cambia la variable en <code>distancias.scss</code> a <strong>16 px o 24 px</strong>, apunta tu elección en 03c y guarda. Ve a «Terminal → Ejecutar tarea» y elige «Compilar Sass». Dart Sass genera <code>distancias.css</code>, la hoja que lee Chrome.</p>
+        <p>Cuando termine la tarea, abre <code>compilacion.txt</code> desde el Explorador de VS Code y busca «CORRECTO». Abre <code>distancias.css</code> y compara los valores de sus tres reglas con las medidas de 03a. Anota en 03c el resultado de la compilación, qué dos reglas han cambiado y sus valores nuevos.</p>
+      </section>
+      <section class="paso" aria-labelledby="paso-03d">
+        <h3 id="paso-03d"><span class="clave">03d</span> Mide otra vez y compara con tu predicción</h3>
+        <p>Cuando el registro indique «CORRECTO», vuelve a Chrome, recarga el panel y repite las tres mediciones de 03a con el mismo ancho. En 03d, apunta los huecos finales y explica si coinciden con tu predicción. Di qué diferencia ves desde tu sitio y por qué has elegido esa medida.</p>
+      </section>
+      <aside class="ayuda">
+        <p><strong>Si sale «ERROR» al compilar.</strong> Lee el primer mensaje de error en <code>compilacion.txt</code>, corrige <code>distancias.scss</code>, guarda y ejecuta «Compilar Sass» de nuevo. El panel sigue usando el CSS anterior hasta que la tarea genere otro.</p>
+      </aside>
+    </section>
+    <section class="cierre">
+      <h2>Para la puesta en común</h2>
+      <p>Conserva la carpeta <code>Trabajo</code> con los cambios, las notas, el primer informe, el último y el registro de compilación. Se elegirá a un estudiante al azar por ejercicio para mostrar y comprobar su solución compartiendo pantalla en Google Meet.</p>
+    </section>
+  </article>
+</main>
+<footer class="pie-pantalla"><p>Santiago Sarsa · CPIFP Los Enlaces</p></footer>
+</body>
+</html>

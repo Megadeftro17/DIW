@@ -1,0 +1,9 @@
+Herramientas del repaso · Windows x64
+Extrae todo el ZIP. Deja Trabajo y Herramientas en la misma carpeta. En Visual Studio Code, abre la carpeta Trabajo y selecciona las tareas desde Terminal → Ejecutar tarea. La configuración está en Trabajo/.vscode/tasks.json. Las herramientas de esta carpeta trabajan con archivos locales.
+
+«Validar CSS (W3C)» comprueba rotulos.css con el validador CSS del W3C. Cada vez que lo ejecutas, guarda un informe en inglés con el perfil CSS3. Necesita Java en el equipo (java.exe). La prueba de preparación se hizo con Java 17.
+Origen y licencia del validador: https://jigsaw.w3.org/css-validator/DOWNLOAD.html.en · https://www.w3.org/copyright/software-license/
+SHA-256 de css-validator.jar: 5F764D63BE946CCE3940DEB154759BDC4413B898F766AE48F5F0E5C2212C8AFD.
+
+«Compilar Sass» convierte distancias.scss en distancias.css con Dart Sass portátil 1.108.2 para Windows x64. La tarea deja su resultado en compilacion.txt.
+Licencia incluida en dart-sass/src/LICENSE. https://github.com/sass/dart-sass/releases/tag/1.108.2

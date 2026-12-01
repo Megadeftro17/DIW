@@ -1,0 +1,75 @@
+RECOGIDAS · Mis pruebas
+Busca aquí el número de paso de la ficha y rellena su bloque cuando llegues a él.
+
+Ejercicio 01 · Hora del pedido urgente
+
+01a · Estilo inicial de las dos horas
+Archivo: mostrador.css
+Selector: .hora-turno
+Declaración: font-weight: 400;
+
+01c · Estilo después de recargar
+font-weight de 13:10 (pedido 184): 700
+font-weight de 13:20 (pedido 185): 400
+¿Cómo seguirá funcionando mi regla si el pedido urgente cambia?
+Porque la regla de cambios.css (.turno-urgente .hora-turno) no apunta a un pedido fijo por su número o posición,
+sino a cualquier elemento con clase .hora-turno que esté dentro de un contenedor que tenga la clase .turno-urgente.
+Si en otro turno otro pedido recibe esa clase, su hora pasará a negrita automáticamente.
+
+Ejercicio 02 · Códigos de casilla
+
+02a · Antes de editar
+Pedido y código elegido: pedido184, código br7
+Mayúsculas o minúsculas: minúsculas
+letter-spacing: normal
+color: color: #365d49;
+
+02b · Informe inicial de «Validar CSS (W3C)»
+Nombre del informe: validacion_01.txt
+Línea, propiedad y explicación de cada error. Si falta Java, anoto aquí el aviso:
+- Línea 3, propiedad text-transform: Value Error, el valor "capitals" no es válido en CSS (debe ser "uppercase").
+- Línea 4, propiedad letter-spacing: Value Error, falta indicar la unidad detrás del número (en CSS solo el 0 puede ir sin unidad; debe llevar "em", es decir, 0.12em).
+
+02c · Último informe de «Validar CSS (W3C)»
+Nombre del último informe: validacion_02.txt
+Resultado, según el W3C:
+Congratulations! No Error Found.
+
+This document validates as CSS level 3 !
+
+02d · Tras recargar Chrome, con el mismo código
+Mayúsculas o minúsculas: uppercase (Mayúsculas)
+letter-spacing: 3.456px
+color: rgb(54, 93, 73)
+¿Se mantiene el color? ¿Qué cambió en la separación?
+Si, se mantiene el color, la separación ha cambiado ya que se ha arreglado el letter-spacing y se ha cambiado las letras a mayúsculas.
+
+Ejercicio 03 · Estación de empaquetado
+
+03a · Tres huecos de partida
+Bolsa kraft y Etiqueta de lote: column-gap: 8px
+Entre los dos pasos: row-gap: 8px
+Puesto B y Turno de mediodía: column-gap: 6px
+
+03b · Predicción
+Variable que voy a cambiar: $separacion-piezas
+Dos huecos que espero que cambien juntos: .banda-piezas y .lista-pasos
+Hueco que espero que siga igual: El hueco entre Puesto B y turno de mediodia, porque la variable es diferente
+
+03c · Cambio y tarea «Compilar Sass»
+Medida elegida: 24px
+Resultado que indica compilacion.txt: CORRECTO: CSS generado.
+Dos reglas que cambiaron en distancias.css y su nuevo valor: .banda-piezas (column-gap: 24px;) y .lista-pasos (row-gap: 24px;)
+
+03d · Tres huecos tras compilar con «CORRECTO» y recargar Chrome
+Bolsa kraft y Etiqueta de lote: 24px
+Entre los dos pasos: 24px
+Puesto B y Turno de mediodía:
+¿Coinciden las medidas con mi predicción?
+Sí, coinciden exactamente con la predicción: al modificar la variable compartida en Sass, cambiaron a la vez los dos huecos
+que dependían de ella a 24px, mientras que el tercero mantuvo su medida original.
+
+¿Qué diferencia veo desde mi sitio y por qué elegí esta medida?
+Desde el puesto se distingue mucho mejor dónde empieza y acaba cada etiqueta porque ya no se ven juntas.
+Elegí 24px porque ofrece una separación visual clara y cómoda de leer a distancia
+sin hacer que las etiquetas salten a una segunda línea.

@@ -1,0 +1,4 @@
+/* Ajustes de los turnos de recogida. */
+.turno-urgente .hora-turno {
+    font-weight: 700;
+}
