@@ -1,0 +1,316 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.5 Arial, sans-serif;
+  color: #162d39;
+  background: #f4f6f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  color: #fff;
+  background: #153e4b;
+  border-bottom: 5px solid #a6ca68;
+}
+
+.cinta,
+main {
+  max-width: 64rem;
+  margin: auto;
+  padding: 1.2rem clamp(1rem, 4vw, 3rem);
+}
+
+.cinta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.cinta a,
+.cinta strong {
+  color: white;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.cinta span {
+  color: #d9eae9;
+}
+
+main {
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
+}
+
+h1 {
+  margin: .6rem 0 1.3rem;
+  max-width: 23ch;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.07;
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font-size: 1.18rem;
+  line-height: 1.3;
+  margin: 0 0 .7rem;
+}
+
+a {
+  color: #15596a;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #a33e10;
+  outline-offset: 3px;
+}
+
+.bajada {
+  max-width: 39rem;
+  font-size: 1.12rem;
+}
+
+.sobre,
+.volver {
+  font-size: .94rem;
+  color: #385c67;
+}
+
+.indice {
+  padding: 0;
+  max-width: 42rem;
+  list-style-position: inside;
+}
+
+.indice li {
+  background: #fff;
+  border-bottom: 1px solid #bfd1cd;
+  padding: .7rem 1.1rem;
+}
+
+.indice li::marker {
+  color: #557269;
+}
+
+.indice a {
+  display: inline-flex;
+  width: calc(100% - 2rem);
+  gap: 1rem;
+  justify-content: space-between;
+  padding: .2rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.indice a:hover {
+  text-decoration: underline;
+}
+
+.par {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  margin: 0 0 1.5rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #c8d5d1;
+  border-radius: .5rem;
+  padding: 1.25rem;
+}
+
+.fila {
+  display: flex;
+  gap: .8rem;
+  align-items: baseline;
+  justify-content: space-between;
+  border-top: 1px solid #dce3e1;
+  padding: .55rem 0;
+}
+
+.fila:last-child {
+  padding-bottom: 0;
+}
+
+.dato {
+  font-weight: bold;
+}
+
+button {
+  font: inherit;
+  color: #fff;
+  background: #174b59;
+  border: 0;
+  border-radius: .3rem;
+  padding: .6rem 1rem;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  background: #416717;
+}
+
+.lectura h2 {
+  margin-top: 1.8rem;
+}
+
+.lectura h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+/* Las dos muestras comparten columnas para comparar cada código y estado. */
+.lectura .par {
+  grid-template-columns: repeat(auto-fit, minmax(min(16.85rem, 100%), 1fr));
+}
+
+.muestra {
+  padding: .4rem .45rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 4.5rem;
+  gap: .45rem;
+  align-items: baseline;
+}
+
+.muestra .codigo {
+  white-space: nowrap;
+}
+
+.muestra .estado {
+  text-align: right;
+}
+
+.color-a .libre {
+  background: #e0efe7;
+  color: #174f42;
+}
+
+.color-a .llena {
+  background: #f4d9ac;
+  color: #562f0f;
+}
+
+.color-b .libre {
+  background: #e8edf2;
+  color: #213747;
+}
+
+.color-b .llena {
+  background: #234564;
+  color: #ffffff;
+}
+
+.letra-a .codigo,
+.letra-b .codigo {
+  font-size: 20px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.letra-a .codigo {
+  font-family: Arial, sans-serif;
+}
+
+.letra-b .codigo {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+@media (min-width: 421px) and (max-width: 790px) {
+  .lectura .par {
+    gap: .65rem;
+  }
+
+  .lectura .panel {
+    padding: .65rem .5rem;
+  }
+
+  .muestra {
+    padding-inline: .24rem;
+    grid-template-columns: minmax(0, 1fr) 4.625rem 4.3rem;
+    gap: .24rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .lectura .panel {
+    padding: .65rem;
+  }
+
+  .muestra {
+    grid-template-columns: 1fr auto;
+  }
+
+  .muestra .codigo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .muestra .pista {
+    grid-column: 1 / -1;
+    font-weight: bold;
+  }
+}
+
+.llavero {
+  display: inline-block;
+  min-width: 4rem;
+  text-align: center;
+  padding: .18rem .5rem;
+  border-radius: .15rem;
+  background: #e4efee;
+  font-weight: bold;
+}
+
+.frente {
+  max-width: 36rem;
+}
+
+.frente .tramo {
+  padding-block: .45rem;
+}
+
+.frente time {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.senal {
+  display: inline-block;
+  background: #174b59;
+  color: white;
+  padding: .5rem 1.2rem;
+  font-weight: bold;
+}
+
+.mapa {
+  background: #e3ebe7;
+  padding: 1.2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: 6rem;
+}
+
+.simbolo-plaza,
+.pista-doble {
+  display: inline-block;
+  background: #136658;
+  vertical-align: middle;
+}
+
+.pista-doble {
+  background: #23576f;
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vista del vestíbulo · Ribera</title>
+    <link rel="stylesheet" href="tablero.css">
+    <link rel="stylesheet" href="distancia.css" id="hoja-distancia" disabled>
+  </head>
+  <body>
+    <header>
+      <div class="cinta">
+        <a href="index.html">Polideportivo Ribera</a>
+        <span>Mostrador de reservas</span>
+      </div>
+    </header>
+    <main>
+      <a class="volver" href="index.html">← Secciones del panel</a>
+      <h1>Vista del vestíbulo</h1>
+      <p>
+        <button type="button" id="cambiar-vista" aria-pressed="false">Vista a distancia</button>
+      </p>
+      <section class="panel frente">
+        <h2>Próximas reservas</h2>
+        <div class="fila tramo">
+          <time>17:40</time>
+          <span>Pista de pádel</span>
+        </div>
+        <div class="fila tramo">
+          <time>18:25</time>
+          <span>Frontón</span>
+        </div>
+      </section>
+    </main>
+    <script>
+const boton = document.querySelector("#cambiar-vista");
+const distancia = document.querySelector("#hoja-distancia");
+boton.addEventListener("click", () => {
+  distancia.disabled = !distancia.disabled;
+  boton.setAttribute("aria-pressed", String(!distancia.disabled));
+  boton.textContent = distancia.disabled ? "Vista a distancia" : "Volver a mostrador";
+});
+    </script>
+  </body>
+</html>

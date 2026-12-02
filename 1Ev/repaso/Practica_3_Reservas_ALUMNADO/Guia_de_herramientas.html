@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparar el puesto de Windows · Panel de reservas</title>
+<style>
+*{box-sizing:border-box}html{font:100%/1.5 Arial,sans-serif;color:#292929;background:#faf9f7}body{max-width:49rem;margin:0 auto;padding:2rem clamp(1.05rem,4vw,3rem) 2.5rem;background:white}header{border-bottom:2px solid #e57303;padding-bottom:1.1rem}header p{margin:0;color:#555}h1{font-size:clamp(1.65rem,6vw,2.25rem);line-height:1.12;margin:.6rem 0}h2{font-size:1.3rem;line-height:1.22;margin:1.65rem 0 .45rem}p,ol,dl{margin:.45rem 0 .85rem}li+li{margin-top:.55rem}li{padding-left:.15rem}ol{padding-left:1.55rem}code,kbd{font-family:Consolas,monospace;font-size:.95em;overflow-wrap:anywhere}dt{font-weight:bold;margin:.55rem 0 .05rem}dd{margin:0 0 .35rem}a{color:#8c4300;text-underline-offset:.14em}footer{margin-top:1.6rem;border-top:1px solid #d5c6b8;color:#555;font-size:.88rem;padding-top:.7rem}.paso{color:#a94312}.menu{font-weight:bold}.ref{font-size:.92em}h2{break-after:avoid}
+@page{size:A4;margin:18mm 20mm}@media print{html,body{background:#fff;font-size:11pt;line-height:1.28}h2{margin-top:1.25rem}dt{break-after:avoid}body{padding:0;max-width:none}h1{font-size:22pt}.ensayo{break-before:page}footer{margin-top:1.1rem}li,dt{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<header><p><strong>Guía de herramientas · Práctica 3</strong></p><p>2.º DAW · Diseño de Interfaces Web · UD2</p><h1>Preparar el puesto de Windows</h1><p>Panel de reservas del Polideportivo Ribera · Windows x64</p></header>
+<main>
+<h2><span class="paso">1.</span> Instala lo necesario mientras hay red</h2>
+<p>Comprueba primero si el puesto ya tiene <strong>Visual Studio Code de escritorio</strong>, <strong>Google Chrome</strong> y <strong>Java 17</strong>. Para comprobar Java, abre PowerShell y escribe <code>java -version</code>. La primera línea debe indicar la versión 17.</p>
+<p>Si falta algún programa, descarga el instalador de Windows x64. Para Java, sirve el JRE o el JDK de Eclipse Temurin 17. En el instalador activa la opción de añadir Java a <code>PATH</code>. Cierra y vuelve a abrir VS Code para que su terminal reconozca Java. Descargas oficiales: <a href="https://code.visualstudio.com/download">Visual Studio Code</a> · <a href="https://www.google.com/chrome/">Google Chrome</a> · <a href="https://adoptium.net/temurin/releases/?version=17">Temurin 17</a>.</p>
+<h2><span class="paso">2.</span> Abre el proyecto con sus herramientas</h2>
+<ol>
+<li>En el Explorador de archivos, usa <strong>Extraer todo</strong> sobre el ZIP de la práctica. Elige una carpeta local donde puedas guardar cambios. Dentro verás <code>Reservas</code> y <code>Herramientas</code> una al lado de la otra.</li>
+<li>En VS Code, selecciona <span class="menu">Archivo → Abrir carpeta</span> y elige <code>Reservas</code>. Si reconoces el material del docente y aparece la pregunta, confirma la confianza en esa carpeta. Comprueba que ves <code>notas.txt</code> y <code>.vscode/tasks.json</code> en el explorador del editor.</li>
+<li>En Chrome abre el archivo local <code>Reservas/index.html</code>. Deja a mano el índice del panel para pasar de una vista a otra.</li>
+</ol>
+<h2>Qué hace cada herramienta</h2>
+<dl>
+<dt>Visual Studio Code y sus tareas</dt><dd>En el editor modificas y guardas archivos. <strong>Terminal → Ejecutar tarea</strong> ofrece las dos operaciones definidas en <code>.vscode/tasks.json</code>. Ambas funcionan con las herramientas locales del ZIP, sin extensiones, Node.js ni npm.</dd>
+<dt>Java 17 y el validador CSS del W3C</dt><dd>Java ejecuta <code>Herramientas/css-validator.jar</code>. La tarea <strong>Validar CSS (W3C)</strong> lee <code>senal.css</code> y crea un <code>informe-N.txt</code> en <code>Reservas</code>. El informe comprueba la sintaxis con el perfil CSS3 y recoge el diagnóstico del W3C en inglés.</dd>
+<dt>Dart Sass</dt><dd>El compilador portátil 1.108.2 viene en <code>Herramientas/dart-sass</code>. <strong>Compilar Sass</strong> traduce <code>escala.scss</code> a <code>escala.css</code> y escribe el resultado del último intento en <code>compilacion.txt</code>.</dd>
+<dt>Chrome y el inspector</dt><dd>Chrome muestra las páginas con el CSS guardado. Con el botón derecho sobre un elemento, usa <strong>Inspeccionar → Calculado</strong> para leer radios, espaciado y dimensiones después de recargar.</dd>
+</dl>
+<section class="ensayo">
+<h2><span class="paso">3.</span> Ensaya sin conexión en una copia</h2>
+<p>Extrae otra vez el ZIP en una carpeta vacía que puedas usar para pruebas. Desconecta ese puesto de la red durante el ensayo. Trabaja en la nueva copia para que el alumnado reciba las fuentes y las notas en su estado inicial.</p>
+<ol>
+<li>Abre <code>Reservas</code> en VS Code y busca <strong>Terminal → Ejecutar tarea → Validar CSS (W3C)</strong>. En <code>informe-1.txt</code>, localiza el diagnóstico de <code>senal.css</code>. Repite la tarea. Aparece <code>informe-2.txt</code> y puedes seguir abriendo el primero. En el ejercicio se conservan el primero y el último que confirme cero errores. Comprueba el aspecto de la señal en Chrome por separado.</li>
+<li>Elige <strong>Terminal → Ejecutar tarea → Compilar Sass</strong>. Abre <code>compilacion.txt</code> y busca «CORRECTO: CSS actualizado». Abre <code>escala.css</code>, recarga «Escala del plano» en Chrome y coteja las dimensiones de las dos piezas con lo que muestra el inspector.</li>
+<li>En esta copia de ensayo, añade una llave de cierre sobrante al final de <code>escala.scss</code>. Guarda y compila. Busca «ERROR» y la línea del diagnóstico en <code>compilacion.txt</code>. Verifica que <code>escala.css</code> sigue mostrando el resultado anterior. Retira esa llave, guarda, repite la tarea y comprueba que vuelves a obtener «CORRECTO».</li>
+</ol>
+<h2>Si el puesto se atasca</h2>
+<dl>
+<dt>Faltan las tareas o aparece «Modo restringido»</dt><dd>Comprueba que has abierto la carpeta <code>Reservas</code> extraída y que contiene <code>.vscode/tasks.json</code>. Desde el aviso de modo restringido puedes revisar la confianza en la carpeta del material de clase.</dd>
+<dt>Falta Java, el JAR o Dart Sass</dt><dd>Si falla Java, revisa <code>java -version</code> en una terminal nueva. Si falta un archivo de <code>Herramientas</code>, extrae el ZIP completo en otra carpeta y recupera allí los archivos editados, las notas y los informes. Repite la tarea desde esa copia.</dd>
+<dt>Chrome aún muestra el diseño anterior</dt><dd>Comprueba qué copia has abierto, guarda el archivo, revisa el resultado de la tarea y recarga la página. El ZIP de entrega contiene solo <code>Reservas</code>. Extráelo en otra carpeta vacía y comprueba allí las vistas en Chrome. Para repetir las tareas usa la copia de trabajo que tiene <code>Herramientas</code> al lado.</dd>
+</dl>
+<p class="ref">Documentación de las herramientas incluidas: <a href="https://jigsaw.w3.org/css-validator/DOWNLOAD.html">Validador CSS del W3C</a> · <a href="https://github.com/sass/dart-sass/releases/tag/1.108.2">Dart Sass 1.108.2</a>. Las condiciones de uso acompañan al JAR en <code>Herramientas/COPYRIGHT-W3C.html</code> y a Dart Sass en <code>Herramientas/dart-sass/src/LICENSE</code>.</p>
+</section>
+</main><footer>Santiago Sarsa · CPIFP Los Enlaces</footer>
+</body></html>

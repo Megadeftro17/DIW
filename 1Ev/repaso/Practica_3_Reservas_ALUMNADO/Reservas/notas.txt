@@ -1,0 +1,69 @@
+Polideportivo Ribera · Notas del turno de tarde
+Completa cada paso mientras trabajas. Bastan frases breves y medidas con su unidad.
+
+Ejercicio 01 · Lectura del tablero
+01a · Pista cuyo estado es «Completa» y código: Pista Central -  RB017
+      Paleta que elijo y detalle de la fila que me ayuda: A, el cambio de color ayuda a verlo mejor
+01b · Código de Norte: RB-O17                   Código de Central:RB-017
+      Caracteres que podrían confundirse: el 0 podría ser una O si no contiene la raya intermedia
+      Qué veo en Letra A: RB-O17
+      Qué veo en Letra B: RB-017
+      Letra que usaría para dictar los códigos y por qué (o por qué las leo igual): usaría el la A ya que es una letra más genérica y se ve claramente
+
+Ejercicio 02 · Duración de las reservas
+02a · Reserva corregida y duración tal como aparece al recargar:Reserva squash - 45 min
+02b · Cómo comprobaría otra persona la duración de una reserva nueva: Debería revisar que está la duración, espacio y la unidad
+
+Ejercicio 03 · Entrega de llaves
+03a · Ángulo y sentido del giro de C-12: 12deg y a la derecha porque es positivo
+03b · ¿Se lee C-12 con el giro elegido? -> Si, perfectamente
+      ¿Qué posición tiene B-17? -> Horizontal
+
+Ejercicio 04 · Vista del vestíbulo
+Para cada fila, mide la letra de la hora y los rellenos superior e inferior.
+Suma los dos rellenos para obtener el espacio interior vertical total. Todo en px.
+04a · Mostrador inicial
+      17:40 | letra:16px         superior:7.2px         inferior:7.2px         total:14.4px
+      18:25 | letra:16px         superior:7.2px         inferior:7.2px         total:14.4px
+04b · Vista a distancia tras editar
+      17:40 | letra:32px         superior:16px         inferior:16px         total:32px
+      18:25 | letra:32px         superior:16px         inferior:16px         total:32px
+      ¿Alcanza cada hora el doble de su tamaño inicial? -> SI
+      ¿Supera el relleno total de cada fila su propio total de 04a? si, pasa de 14 a 32
+04c · Vuelta al mostrador
+      17:40 | letra:16px         superior:7.2px         inferior:7.2px         total:14.4px
+      18:25 | letra:16px         superior:7.2px         inferior:7.2px         total:14.4px
+      Comparación con el mostrador inicial:
+
+Ejercicio 05 · Nombres de las salas
+05a · Primera regla (selector, archivo y declaración): salas .nombre-sala rotulos.css
+      Segunda regla (selector, archivo y declaración): .salas .nombre-sala salas.css
+      Cuál se aplica al principio y por qué: se aplica salas.css por el orden de prioridad
+05b · Nombre de la sala registrada después del cambio: iMove Studio
+      Nombre de la otra sala después del cambio: iMove Studio
+      Por qué gana mi regla en la sala registrada: por el orden de prioridad
+
+Ejercicio 06 · Señal de taquillas
+06a · Nombre del primer informe:
+      Número de errores y diagnóstico:
+      Qué declaración descarta Chrome y por qué:
+      Espaciado inicial de las letras (letter-spacing, px):
+06b · Nombre del último informe y número de errores:
+06c · Radios de «Taquillas norte» (px):
+      Superior izquierdo:                       Superior derecho:
+      Inferior izquierdo:                       Inferior derecho:
+      ¿Alcanza cada esquina el mínimo pedido?
+      Espaciado final de las letras (px) y comparación con 06a:
+
+Ejercicio 07 · Escala del plano
+Escribe cada pareja como ancho × alto en px.
+07a · Medida inicial en Chrome:
+      Cuadrado junto a «Un módulo»:             Rectángulo de la pista doble:
+      Mi predicción con un módulo de 18 px, antes de editar:
+      Cuadrado:                                 Rectángulo:
+07b · Qué indica compilacion.txt tras la compilación correcta:
+07c · Medida en escala.css:
+      Cuadrado:                                 Rectángulo:
+      Medida en Chrome después de recargar:
+      Cuadrado:                                 Rectángulo:
+      Comparación con mi predicción y explicación a partir del módulo:

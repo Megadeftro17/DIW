@@ -1,0 +1,11 @@
+$modulo: 12px;
+
+.simbolo-plaza {
+  width: $modulo;
+  height: $modulo;
+}
+
+.pista-doble {
+  width: $modulo * 2;
+  height: $modulo;
+}

@@ -1,0 +1,8 @@
+/* Vista que utiliza la pantalla del vestíbulo. */
+.frente .tramo{
+    padding-block: 1rem;
+}
+
+.frente time{
+    font-size: 2rem;
+}
